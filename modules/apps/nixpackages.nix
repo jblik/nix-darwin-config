@@ -66,6 +66,7 @@ in
       spotify # music
       tailwindcss # css framework
       tmux # terminal multiplexer
+      watchman # file watcher
       zsh-powerlevel10k # zsh theme
     ]
     ++ (with pkgs-unstable; [
