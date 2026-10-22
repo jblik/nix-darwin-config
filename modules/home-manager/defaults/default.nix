@@ -4,6 +4,7 @@
     ./appearance.nix
     ./finder.nix
     ./keyboard.nix
+    ./safari.nix
     ./trackpad.nix
   ];
 
