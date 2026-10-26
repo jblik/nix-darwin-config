@@ -9,5 +9,6 @@
     pkgs.azure-cli
     pkgs.bruno # foss postman
     pkgs-unstable.claude-code # anthropic code tool
+    pkgs.openvpn
   ];
 }
