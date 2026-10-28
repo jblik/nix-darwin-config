@@ -31,6 +31,7 @@ in
       kns = "kubens";
       tf = "terraform";
       nix-rebuild = "sudo darwin-rebuild switch";
+      ssh = "ghostty +ssh --";
     };
 
     siteFunctions = {
