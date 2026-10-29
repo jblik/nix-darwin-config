@@ -52,6 +52,7 @@ in
       toolbox # todo when fixed upstream replace with jetbrains-toolbox
       jjui # ui for jj
       jujutsu # vcs
+      karabiner-elements # key remapping software
       kubectl # kubernetes cli
       kubectx # kubernetes context tool
       kubernetes-helm # package manager for kubernetes

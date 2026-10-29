@@ -26,7 +26,6 @@
       taps = [ ];
       casks = [
         "docker-desktop"
-        "karabiner-elements"
         "ghostty"
         "jagex"
         "sublime-text"
