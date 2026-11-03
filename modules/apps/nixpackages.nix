@@ -73,7 +73,6 @@ in
       docker # docker
       helmfile # additional helm utils
       k9s # kubernetes cluster manager
-      opencode # open source ai harness
       terraform # tool for building, changing, and versioning infrastructure
       vault # hcp tool for managing secrets
       velero # kubernetes cluster restore tool
