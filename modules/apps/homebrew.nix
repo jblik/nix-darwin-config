@@ -28,6 +28,7 @@
         "docker-desktop"
         "ghostty"
         "jagex"
+        "karabiner-elements"
         "sublime-text"
         "homerow"
         "wifiman"
