@@ -17,7 +17,7 @@ in
       };
       revset-aliases = {
         "immutable_heads()" =
-          ''builtin_immutable_heads() | remote_bookmarks(glob:"release/*", remote=exact:"origin") | remote_bookmarks(exact:"develop", remote=exact:"origin")'';
+          ''builtin_immutable_heads() | remote_bookmarks(glob:"release/**", remote=exact:"origin") | remote_bookmarks(exact:"develop", remote=exact:"origin")'';
       };
       aliases = {
         "cm" = [
