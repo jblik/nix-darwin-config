@@ -26,6 +26,9 @@
       ]))
       nvim-lspconfig
       blink-cmp
+      which-key-nvim
+      fzf-lua
+      trouble-nvim
     ];
 
     extraPackages =
@@ -47,6 +50,9 @@
       ]);
 
     initLua = ''
+      vim.g.mapleader = " "
+      vim.g.maplocalleader = " "
+
       vim.filetype.add({
         extension = { gotmpl = "gotmpl" },
         pattern = {
@@ -79,6 +85,35 @@
         "roslyn_ls",
         "terraformls",
         "ts_ls",
+      })
+
+      require("fzf-lua").setup({})
+      require("trouble").setup({})
+
+      local wk = require("which-key")
+      wk.setup({ preset = "modern" })
+      wk.add({
+        { "<leader>?", function() wk.show({ global = false }) end, desc = "Buffer keymaps" },
+
+        { "<leader>f", group = "find" },
+        { "<leader>ff", "<cmd>FzfLua files<cr>", desc = "Files" },
+        { "<leader>fg", "<cmd>FzfLua live_grep<cr>", desc = "Grep (search everywhere)" },
+        { "<leader>fw", "<cmd>FzfLua grep_cword<cr>", desc = "Word under cursor" },
+        { "<leader>fb", "<cmd>FzfLua buffers<cr>", desc = "Buffers" },
+        { "<leader>fr", "<cmd>FzfLua oldfiles<cr>", desc = "Recent files" },
+        { "<leader>fs", "<cmd>FzfLua lsp_document_symbols<cr>", desc = "Symbols in file" },
+        { "<leader>fS", "<cmd>FzfLua lsp_live_workspace_symbols<cr>", desc = "Symbols in workspace" },
+        { "<leader>fc", "<cmd>FzfLua commands<cr>", desc = "Commands" },
+        { "<leader>fk", "<cmd>FzfLua keymaps<cr>", desc = "Keymaps" },
+        { "<leader>fh", "<cmd>FzfLua helptags<cr>", desc = "Help" },
+        { "<leader>f.", "<cmd>FzfLua resume<cr>", desc = "Resume last search" },
+
+        { "<leader>x", group = "trouble" },
+        { "<leader>xx", "<cmd>Trouble diagnostics toggle<cr>", desc = "Diagnostics (project)" },
+        { "<leader>xX", "<cmd>Trouble diagnostics toggle filter.buf=0<cr>", desc = "Diagnostics (buffer)" },
+        { "<leader>xs", "<cmd>Trouble symbols toggle focus=false<cr>", desc = "Symbols" },
+        { "<leader>xl", "<cmd>Trouble lsp toggle focus=false win.position=right<cr>", desc = "LSP definitions / references" },
+        { "<leader>xq", "<cmd>Trouble qflist toggle<cr>", desc = "Quickfix list" },
       })
     '';
   };
