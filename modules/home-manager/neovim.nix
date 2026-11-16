@@ -29,6 +29,8 @@
       which-key-nvim
       fzf-lua
       trouble-nvim
+      neo-tree-nvim
+      aerial-nvim
     ];
 
     extraPackages =
@@ -89,6 +91,8 @@
 
       require("fzf-lua").setup({})
       require("trouble").setup({})
+      require("neo-tree").setup({})
+      require("aerial").setup({})
 
       local wk = require("which-key")
       wk.setup({ preset = "modern" })
@@ -107,6 +111,9 @@
         { "<leader>fk", "<cmd>FzfLua keymaps<cr>", desc = "Keymaps" },
         { "<leader>fh", "<cmd>FzfLua helptags<cr>", desc = "Help" },
         { "<leader>f.", "<cmd>FzfLua resume<cr>", desc = "Resume last search" },
+
+        { "<leader>e", "<cmd>Neotree toggle reveal<cr>", desc = "File tree" },
+        { "<leader>a", "<cmd>AerialToggle<cr>", desc = "Structure (outline)" },
 
         { "<leader>x", group = "trouble" },
         { "<leader>xx", "<cmd>Trouble diagnostics toggle<cr>", desc = "Diagnostics (project)" },
