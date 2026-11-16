@@ -9,7 +9,7 @@
     settings = {
       user = user.git;
       init.defaultBranch = "master";
-      core.editor = "vim";
+      core.editor = "nvim";
       core.autocrlf = "input";
       push.autoSetupRemote = true;
       gpg.format = "ssh";

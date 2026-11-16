@@ -9,7 +9,7 @@
     ];
 
     variables = {
-      EDITOR = "vim";
+      EDITOR = "nvim";
       OLLAMA_NO_CLOUD = "true";
     };
   };

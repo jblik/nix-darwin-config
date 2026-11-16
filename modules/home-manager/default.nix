@@ -23,6 +23,7 @@
       ./jankyborders.nix
       ./jj.nix
       ./karabiner.nix
+      ./neovim.nix
       ./p10k.nix
       ./sketchybar
       ./ssh.nix
