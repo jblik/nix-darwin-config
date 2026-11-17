@@ -55,6 +55,26 @@
       vim.g.mapleader = " "
       vim.g.maplocalleader = " "
 
+      local function transparent_background()
+        for _, group in ipairs({
+          "Normal",
+          "NormalNC",
+          "NormalFloat",
+          "FloatBorder",
+          "SignColumn",
+          "EndOfBuffer",
+          "NeoTreeNormal",
+          "NeoTreeNormalNC",
+        }) do
+          vim.cmd("highlight " .. group .. " guibg=NONE ctermbg=NONE")
+        end
+      end
+
+      vim.api.nvim_create_autocmd("ColorScheme", {
+        callback = transparent_background,
+      })
+      transparent_background()
+
       vim.filetype.add({
         extension = { gotmpl = "gotmpl" },
         pattern = {
