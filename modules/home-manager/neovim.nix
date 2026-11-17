@@ -60,7 +60,7 @@
       vim.g.mapleader = " "
       vim.g.maplocalleader = " "
 
-      local function window_highlights()
+      local function transparent_background()
         for _, group in ipairs({
           "Normal",
           "NormalNC",
@@ -73,13 +73,12 @@
         }) do
           vim.cmd("highlight " .. group .. " guibg=NONE ctermbg=NONE")
         end
-        vim.cmd("highlight StatusLine guibg=#a6da95 gui=NONE cterm=NONE")
       end
 
       vim.api.nvim_create_autocmd("ColorScheme", {
-        callback = window_highlights,
+        callback = transparent_background,
       })
-      window_highlights()
+      transparent_background()
 
       vim.filetype.add({
         extension = { gotmpl = "gotmpl" },
