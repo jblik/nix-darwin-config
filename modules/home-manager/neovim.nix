@@ -35,6 +35,16 @@
       trouble-nvim
       neo-tree-nvim
       aerial-nvim
+      (pkgs.vimUtils.buildVimPlugin {
+        pname = "nvim-sops";
+        version = "0-unstable-2026-11-17";
+        src = pkgs.fetchFromGitHub {
+          owner = "dawidd6";
+          repo = "nvim-sops";
+          rev = "d9366b41426c966458bc8ba08a314a9573ee2d29";
+          hash = "sha256-taR28OYtidOzq3ymX3sVI6GrUCyn33R5oOrzwy1fjkQ=";
+        };
+      })
     ];
 
     extraPackages =
@@ -159,6 +169,7 @@
       require("trouble").setup({})
       require("neo-tree").setup({})
       require("aerial").setup({})
+      require("sops").setup()
 
       local wk = require("which-key")
       wk.setup({ preset = "modern" })
