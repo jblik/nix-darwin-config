@@ -176,6 +176,12 @@
       wk.add({
         { "<leader>?", function() wk.show({ global = false }) end, desc = "Buffer keymaps" },
 
+        { "<leader>c", group = "code" },
+        { "<leader>cf", function() vim.lsp.buf.format() end, desc = "Format file" },
+        { "<leader>ca", function() vim.lsp.buf.code_action() end, desc = "Code action" },
+        { "<leader>cr", function() vim.lsp.buf.rename() end, desc = "Rename symbol" },
+        { "<leader>cd", function() vim.diagnostic.open_float() end, desc = "Show diagnostic" },
+
         { "<leader>f", group = "find" },
         { "<leader>ff", "<cmd>FzfLua files<cr>", desc = "Files" },
         { "<leader>fg", "<cmd>FzfLua live_grep<cr>", desc = "Grep (search everywhere)" },
