@@ -26,12 +26,13 @@ in
     shellAliases = {
       ".." = "cd ..";
       "..." = "cd ../..";
+      e = "$EDITOR";
       k = "kubectl";
       ktx = "kubectx";
       kns = "kubens";
-      tf = "terraform";
       nix-rebuild = "sudo darwin-rebuild switch";
       ssh = "ghostty +ssh --";
+      tf = "terraform";
     };
 
     siteFunctions = {
