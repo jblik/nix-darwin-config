@@ -1,6 +1,8 @@
 {
   pkgs,
   pkgs-unstable,
+  lib,
+  user,
   ...
 }:
 {
@@ -40,6 +42,7 @@
         dockerfile-language-server
         helm-ls
         nixd
+        nixfmt
         pyright
         terraform-ls
         typescript-language-server
@@ -55,7 +58,7 @@
       vim.g.mapleader = " "
       vim.g.maplocalleader = " "
 
-      local function transparent_background()
+      local function window_highlights()
         for _, group in ipairs({
           "Normal",
           "NormalNC",
@@ -68,12 +71,14 @@
         }) do
           vim.cmd("highlight " .. group .. " guibg=NONE ctermbg=NONE")
         end
+        vim.api.nvim_set_hl(0, "StatusLine", { fg = "#a6da95", bold = true })
+        vim.cmd("highlight StatusLineNC guibg=NONE ctermbg=NONE gui=NONE cterm=NONE")
       end
 
       vim.api.nvim_create_autocmd("ColorScheme", {
-        callback = transparent_background,
+        callback = window_highlights,
       })
-      transparent_background()
+      window_highlights()
 
       vim.filetype.add({
         extension = { gotmpl = "gotmpl" },
@@ -96,6 +101,37 @@
       })
 
       vim.lsp.config("*", { capabilities = require("blink.cmp").get_lsp_capabilities() })
+      vim.lsp.config("nixd", {
+        settings = {
+          nixd = {
+            nixpkgs = {
+              expr = 'import ${pkgs.path} { system = "${pkgs.stdenv.hostPlatform.system}"; config.allowUnfree = true; }',
+            },
+            formatting = { command = { "nixfmt" } },
+          },
+        },
+        before_init = function(_, config)
+          local root = vim.uv.fs_realpath(config.root_dir)
+          local flake = '(builtins.getFlake ' .. vim.json.encode(root) .. ')'
+          local settings = config.settings.nixd
+          if root == vim.uv.fs_realpath("/etc/nix-darwin") then
+            local darwin = flake .. '.darwinConfigurations."Jacobs-MacBook-Pro"'
+            settings.nixpkgs.expr = darwin .. '.pkgs'
+            settings.options = {
+              darwin = { expr = darwin .. '.options' },
+              home_manager = {
+                expr = darwin .. '.options.home-manager.users.type.getSubOptions []',
+              },
+            }
+          ${lib.optionalString (user.profile == "personal") ''
+            elseif root == "${user.homeDirectory}/projects/nixos-server" then
+              local server = flake .. '.nixosConfigurations."nixos-server"'
+              settings.nixpkgs.expr = server .. '.pkgs'
+              settings.options = { nixos = { expr = server .. '.options' } }
+          ''}
+          end
+        end,
+      })
       vim.lsp.enable({
         "bashls",
         "dockerls",
