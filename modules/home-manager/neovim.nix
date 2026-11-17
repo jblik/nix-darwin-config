@@ -73,8 +73,7 @@
         }) do
           vim.cmd("highlight " .. group .. " guibg=NONE ctermbg=NONE")
         end
-        vim.api.nvim_set_hl(0, "StatusLine", { fg = "#a6da95", bold = true })
-        vim.cmd("highlight StatusLineNC guibg=NONE ctermbg=NONE gui=NONE cterm=NONE")
+        vim.cmd("highlight StatusLine guibg=#a6da95 gui=NONE cterm=NONE")
       end
 
       vim.api.nvim_create_autocmd("ColorScheme", {
