@@ -59,6 +59,7 @@
     initLua = ''
       vim.g.mapleader = " "
       vim.g.maplocalleader = " "
+      vim.opt.termguicolors = true
 
       local function transparent_background()
         for _, group in ipairs({
@@ -73,6 +74,15 @@
         }) do
           vim.cmd("highlight " .. group .. " guibg=NONE ctermbg=NONE")
         end
+        vim.api.nvim_set_hl(0, "StatusLine", {
+          fg = "#181926",
+          bg = "#a6da95",
+          bold = true,
+        })
+        vim.api.nvim_set_hl(0, "StatusLineNC", {
+          fg = "#808793",
+          bg = "#24273a",
+        })
       end
 
       vim.api.nvim_create_autocmd("ColorScheme", {
