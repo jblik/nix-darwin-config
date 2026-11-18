@@ -167,7 +167,11 @@
 
       require("fzf-lua").setup({})
       require("trouble").setup({})
-      require("neo-tree").setup({})
+      require("neo-tree").setup({
+        filesystem = {
+          filtered_items = { hide_dotfiles = false },
+        },
+      })
       require("aerial").setup({})
       require("sops").setup()
 
