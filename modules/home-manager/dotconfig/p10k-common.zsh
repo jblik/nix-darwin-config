@@ -622,8 +622,6 @@
 
     if [[ $remote_url == (*forgejo*|*steenblik*) ]]; then
       print -n '\uf335'
-    elif [[ $remote_url == *yoda* ]]; then
-      print -n '󱬤'
     elif [[ $remote_url == *gitlab* ]]; then
       print -n '\ue7eb'
     elif [[ $remote_url == *codeberg* ]]; then

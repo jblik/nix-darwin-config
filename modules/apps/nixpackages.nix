@@ -10,8 +10,6 @@ let
     lib = pkgs.lib;
 
   };
-  starwars-jetbrains-mono = pkgs.callPackage ../fonts/starwars-jetbrains-mono.nix { };
-
   # todo when fixed upstream remove
   toolbox = pkgs-unstable.jetbrains-toolbox.overrideAttrs (
     finalAttrs: _: {
@@ -28,7 +26,7 @@ in
   environment.variables.DOTNET_ROOT = "${dotnet.sdk}/share/dotnet";
 
   fonts.packages = with pkgs; [
-    starwars-jetbrains-mono
+    nerd-fonts.jetbrains-mono
     sketchybar-app-font
   ];
 
