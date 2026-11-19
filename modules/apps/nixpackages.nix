@@ -66,7 +66,13 @@ in
       spotify # music
       tailwindcss # css framework
       tmux # terminal multiplexer
-      watchman # file watcher
+      (watchman.override {
+        edencommon = pkgs.edencommon.overrideAttrs (old: {
+          patches = (old.patches or [ ]) ++ [
+            (pkgs.path + "/pkgs/by-name/ed/edencommon/increase-test-discovery-timeout.patch")
+          ];
+        });
+      })
       zsh-powerlevel10k # zsh theme
     ]
     ++ (with pkgs-unstable; [
