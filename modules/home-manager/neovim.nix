@@ -170,6 +170,7 @@
       require("neo-tree").setup({
         filesystem = {
           filtered_items = { hide_dotfiles = false },
+          cwd_target = { sidebar = "global", current = "global" },
         },
       })
       require("aerial").setup({})
