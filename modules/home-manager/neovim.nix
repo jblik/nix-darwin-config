@@ -63,7 +63,11 @@
       # 26.05 has no darwin cache hit for these, building them bootstraps dotnet from source
       ++ (with pkgs-unstable; [
         fsautocomplete
-        roslyn-ls
+        (roslyn-ls.override {
+          dotnetCorePackages = dotnetCorePackages // {
+            sdk_11_0 = dotnetCorePackages.sdk_11_0-bin;
+          };
+        })
       ]);
 
     initLua = ''
