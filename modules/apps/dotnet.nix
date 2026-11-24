@@ -22,7 +22,7 @@ with dotnetCorePackages;
   };
 
   sdk = combinePackages [
-    sdk_10_0
-    sdk_11_0
+    sdk_10_0-bin
+    sdk_11_0-bin
   ];
 }
