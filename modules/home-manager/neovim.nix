@@ -45,6 +45,15 @@
           hash = "sha256-taR28OYtidOzq3ymX3sVI6GrUCyn33R5oOrzwy1fjkQ=";
         };
       })
+      (pkgs.vimUtils.buildVimPlugin {
+        pname = "jjannotate.nvim";
+        version = "0-unstable-2026-09-22";
+        # repo uses sha256 git objects, which fetchgit cannot clone
+        src = pkgs.fetchzip {
+          url = "https://tangled.org/ronshavit.com/jjannotate.nvim/archive/77803a031f479c073464f1ec7d846f397aefd523a3cddb4c0be0bdb2c4f5d2b3.tar.gz";
+          hash = "sha256-AF60dSzN6J+dxEUqhRZ4xUGmT8f3dVzwraNErtnHk+E=";
+        };
+      })
     ];
 
     extraPackages =
@@ -206,6 +215,7 @@
 
         { "<leader>e", "<cmd>Neotree toggle reveal<cr>", desc = "File tree" },
         { "<leader>a", "<cmd>AerialToggle<cr>", desc = "Structure (outline)" },
+        { "<leader>g", function() require("jjannotate").toggle() end, desc = "Annotate (jj blame)" },
 
         { "<leader>x", group = "trouble" },
         { "<leader>xx", "<cmd>Trouble diagnostics toggle<cr>", desc = "Diagnostics (project)" },
