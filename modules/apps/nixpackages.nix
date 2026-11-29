@@ -37,6 +37,7 @@ in
       ansible # configuration management tool
       buf # protobuf
       container
+      circumflex # hackernews
       dotnet.fallout # for packaging dotnet projects
       dotnet.sdk # dotnet sdk
       duti # tool to set default apps
