@@ -11,6 +11,7 @@
     variables = {
       EDITOR = "nvim";
       OLLAMA_NO_CLOUD = "true";
+      DOTNET_CLI_TELEMETRY_OPTOUT = "true";
     };
   };
 
