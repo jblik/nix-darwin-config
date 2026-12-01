@@ -199,6 +199,10 @@
         { "<leader>ca", function() vim.lsp.buf.code_action() end, desc = "Code action" },
         { "<leader>cr", function() vim.lsp.buf.rename() end, desc = "Rename symbol" },
         { "<leader>cd", function() vim.diagnostic.open_float() end, desc = "Show diagnostic" },
+        { "<leader>ch", function()
+          local filter = { bufnr = 0 }
+          vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled(filter), filter)
+        end, desc = "Toggle type hints" },
 
         { "<leader>f", group = "find" },
         { "<leader>ff", "<cmd>FzfLua files<cr>", desc = "Files" },
