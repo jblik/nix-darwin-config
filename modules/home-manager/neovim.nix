@@ -61,6 +61,7 @@
       [
         bash-language-server
         dockerfile-language-server
+        fantomas
         helm-ls
         nixd
         nixfmt
