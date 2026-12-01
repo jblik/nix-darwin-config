@@ -123,6 +123,13 @@
       })
 
       vim.api.nvim_create_autocmd("FileType", {
+        pattern = "fsharp",
+        callback = function(args)
+          vim.bo[args.buf].commentstring = "// %s"
+        end,
+      })
+
+      vim.api.nvim_create_autocmd("FileType", {
         callback = function(args)
           pcall(vim.treesitter.start, args.buf)
         end,
