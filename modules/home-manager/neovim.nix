@@ -1,6 +1,5 @@
 {
   pkgs,
-  pkgs-unstable,
   lib,
   user,
   ...
@@ -56,29 +55,20 @@
       })
     ];
 
-    extraPackages =
-      with pkgs;
-      [
-        bash-language-server
-        dockerfile-language-server
-        fantomas
-        helm-ls
-        nixd
-        nixfmt
-        pyright
-        terraform-ls
-        typescript-language-server
-        vscode-langservers-extracted
-      ]
-      # 26.05 has no darwin cache hit for these, building them bootstraps dotnet from source
-      ++ (with pkgs-unstable; [
-        fsautocomplete
-        (roslyn-ls.override {
-          dotnetCorePackages = dotnetCorePackages // {
-            sdk_11_0 = dotnetCorePackages.sdk_11_0-bin;
-          };
-        })
-      ]);
+    extraPackages = with pkgs; [
+      bash-language-server
+      dockerfile-language-server
+      fantomas
+      fsautocomplete
+      helm-ls
+      nixd
+      nixfmt
+      pyright
+      roslyn-ls
+      terraform-ls
+      typescript-language-server
+      vscode-langservers-extracted
+    ];
 
     initLua = ''
       vim.g.mapleader = " "
