@@ -34,7 +34,11 @@ in
       # Refresh the workspace app icons when a window opens, so a newly opened
       # app appears without a workspace switch.
       on-window-detected = [
-        { run = refreshIcons; }
+        {
+          "if" = "true";
+          check-further-callbacks = true;
+          run = refreshIcons;
+        }
       ];
 
       key-mapping.preset = "qwerty";
