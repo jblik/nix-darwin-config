@@ -10,15 +10,6 @@ let
     lib = pkgs.lib;
 
   };
-  # todo when fixed upstream remove
-  toolbox = pkgs-unstable.jetbrains-toolbox.overrideAttrs (
-    finalAttrs: _: {
-      src = pkgs-unstable.fetchurl {
-        url = "https://download.jetbrains.com/toolbox/jetbrains-toolbox-${finalAttrs.version}-arm64.dmg";
-        hash = "sha256-vU7XgWa7m6q50hGwCkn8hlwYen7wKyggB/BNiJpj+m0=";
-      };
-    }
-  );
 in
 {
   nixpkgs.config.allowUnfree = true;
@@ -48,7 +39,7 @@ in
       fzf # fuzzy finder
       git-lfs
       inetutils # gnu network utils
-      toolbox # todo when fixed upstream replace with jetbrains-toolbox
+      jetbrains-toolbox
       jjui # ui for jj
       jujutsu # vcs
       kubectl # kubernetes cli
@@ -65,13 +56,7 @@ in
       spotify # music
       tailwindcss # css framework
       tmux # terminal multiplexer
-      (watchman.override {
-        edencommon = pkgs.edencommon.overrideAttrs (old: {
-          patches = (old.patches or [ ]) ++ [
-            (pkgs.path + "/pkgs/by-name/ed/edencommon/increase-test-discovery-timeout.patch")
-          ];
-        });
-      })
+      watchman
       zsh-powerlevel10k # zsh theme
     ]
     ++ (with pkgs-unstable; [
