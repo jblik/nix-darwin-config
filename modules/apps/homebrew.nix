@@ -47,10 +47,11 @@ in
     # Managed here instead of homebrew.masApps because brew bundle runs via sudo -u primaryUser,
     # which breaks mas when another user runs darwin-rebuild in their own GUI session (and mas 7+ requires root).
     system.activationScripts.postActivation.text = ''
-      # Activation runs under env -i, so SUDO_UID (required by mas 7+) is unset; taking it from the
+      # Activation runs under env -i, so SUDO_UID and SUDO_GID (required by mas 7+) are unset; taking them from the
       # console owner makes mas act for whichever user is logged in, keeping this multi-user as well.
       SUDO_UID="$(/usr/bin/stat -f %u /dev/console)"
-      export SUDO_UID
+      SUDO_GID="$(/usr/bin/id -g "$SUDO_UID")"
+      export SUDO_UID SUDO_GID
       installed_mas_apps="$(${mas} list | awk '{print $1}')"
       for id in ${masAppIds}; do
         if ! grep -qx "$id" <<< "$installed_mas_apps"; then
