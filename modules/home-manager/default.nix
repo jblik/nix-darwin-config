@@ -23,12 +23,10 @@
       ./jankyborders.nix
       ./jj.nix
       ./karabiner.nix
-      ./neovim.nix
-      ./p10k.nix
+      ./shared.nix
       ./sketchybar
       ./ssh.nix
       ./sublime.nix
-      ./zsh.nix
     ];
   };
 }

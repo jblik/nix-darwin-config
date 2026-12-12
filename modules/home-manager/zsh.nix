@@ -1,6 +1,7 @@
 {
   pkgs,
   lib,
+  user,
   ...
 }:
 let
@@ -30,12 +31,14 @@ in
       k = "kubectl";
       ktx = "kubectx";
       kns = "kubens";
+      tf = "terraform";
+    }
+    // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
       nix-rebuild = "sudo darwin-rebuild switch";
       ssh = "ghostty +ssh --";
-      tf = "terraform";
     };
 
-    siteFunctions = {
+    siteFunctions = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
       nix-update = ''
         sudo -v
         nix flake update --flake ${flakePath} || return 1
@@ -68,23 +71,27 @@ in
       '';
     };
 
-    initContent = lib.mkBefore ''
-      # Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
-      # Initialization code that may require console input (password prompts, [y/n]
-      # confirmations, etc.) must go above this block; everything else may go below.
-      if [[ -r "''${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-''${(%):-%n}.zsh" ]]; then
-        source "''${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-''${(%):-%n}.zsh"
-      fi
+    initContent = lib.mkBefore (
+      ''
+        # Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
+        # Initialization code that may require console input (password prompts, [y/n]
+        # confirmations, etc.) must go above this block; everything else may go below.
+        if [[ -r "''${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-''${(%):-%n}.zsh" ]]; then
+          source "''${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-''${(%):-%n}.zsh"
+        fi
 
-      # this loads in the .p10k.zsh configuration from this repo, 
-      # maybe think about just configuring it when you set up a new machine
-      [[ ! -f ~/.config/p10k/.p10k.zsh ]] || source ~/.config/p10k/.p10k.zsh
+        # this loads in the .p10k.zsh configuration from this repo, 
+        # maybe think about just configuring it when you set up a new machine
+        [[ ! -f ~/.config/p10k/.p10k.zsh ]] || source ~/.config/p10k/.p10k.zsh
+      ''
+      + lib.optionalString (user.profile == "work") ''
 
-      _corellia_zsh_complete(){
-          local completions=("$(corellia :complete "$words")")
-          reply=( "''${(ps:\n:)completions}" )
-      }
-      compctl -K _corellia_zsh_complete corellia
-    '';
+        _corellia_zsh_complete(){
+            local completions=("$(corellia :complete "$words")")
+            reply=( "''${(ps:\n:)completions}" )
+        }
+        compctl -K _corellia_zsh_complete corellia
+      ''
+    );
   };
 }

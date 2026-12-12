@@ -7,6 +7,9 @@
 {
   programs.neovim = {
     enable = true;
+    defaultEditor = true;
+    viAlias = true;
+    vimAlias = true;
     withRuby = false;
     withPython3 = false;
 
@@ -55,20 +58,26 @@
       })
     ];
 
-    extraPackages = with pkgs; [
-      bash-language-server
-      dockerfile-language-server
-      fantomas
-      fsautocomplete
-      helm-ls
-      nixd
-      nixfmt
-      pyright
-      roslyn-ls
-      terraform-ls
-      typescript-language-server
-      vscode-langservers-extracted
-    ];
+    extraPackages =
+      with pkgs;
+      [
+        bash-language-server
+        dockerfile-language-server
+        fzf
+        nixd
+        nixfmt
+        pyright
+        ripgrep
+        vscode-langservers-extracted
+      ]
+      ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
+        fantomas
+        fsautocomplete
+        helm-ls
+        roslyn-ls
+        terraform-ls
+        typescript-language-server
+      ];
 
     initLua = ''
       vim.g.mapleader = " "
@@ -143,10 +152,12 @@
           },
         },
         before_init = function(_, config)
-          local root = vim.uv.fs_realpath(config.root_dir)
+          local root = config.root_dir and vim.uv.fs_realpath(config.root_dir)
+          if not root then return end
           local flake = '(builtins.getFlake ' .. vim.json.encode(root) .. ')'
           local settings = config.settings.nixd
-          if root == vim.uv.fs_realpath("/etc/nix-darwin") then
+          local darwin_root = vim.uv.fs_realpath("/etc/nix-darwin")
+          if darwin_root and root == darwin_root then
             local darwin = flake .. '.darwinConfigurations."Jacobs-MacBook-Pro"'
             settings.nixpkgs.expr = darwin .. '.pkgs'
             settings.options = {
@@ -167,14 +178,16 @@
       vim.lsp.enable({
         "bashls",
         "dockerls",
-        "fsautocomplete",
-        "helm_ls",
         "jsonls",
         "nixd",
         "pyright",
-        "roslyn_ls",
-        "terraformls",
-        "ts_ls",
+        ${lib.optionalString pkgs.stdenv.hostPlatform.isDarwin ''
+          "fsautocomplete",
+          "helm_ls",
+          "roslyn_ls",
+          "terraformls",
+          "ts_ls",
+        ''}
       })
 
       require("fzf-lua").setup({})
