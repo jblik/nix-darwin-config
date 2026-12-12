@@ -71,6 +71,15 @@ in
     };
 
     initContent = lib.mkMerge [
+      (lib.mkOrder 450 (
+        lib.optionalString (!pkgs.stdenv.hostPlatform.isDarwin) ''
+          # Load before Powerlevel10k (matching macOS Ghostty's ZDOTDIR hook) so
+          # ghostty-integration does not patch p10k's PS1 parameter expansions.
+          if [[ $TERM == xterm-ghostty ]]; then
+            GHOSTTY_SHELL_FEATURES=no-cursor source ${pkgs.ghostty.shell_integration}/zsh/ghostty-integration
+          fi
+        ''
+      ))
       (lib.mkBefore ''
         # Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
         # Initialization code that may require console input (password prompts, [y/n]
@@ -82,12 +91,6 @@ in
         # this loads in the .p10k.zsh configuration from this repo, 
         # maybe think about just configuring it when you set up a new machine
         [[ ! -f ~/.config/p10k/.p10k.zsh ]] || source ~/.config/p10k/.p10k.zsh
-      '')
-      (lib.mkIf (!pkgs.stdenv.hostPlatform.isDarwin) ''
-        # Enable Ghostty OSC 133 prompt marks over SSH so Cmd+K preserves the multiline prompt.
-        if [[ $TERM == xterm-ghostty ]]; then
-          GHOSTTY_SHELL_FEATURES=no-cursor source ${pkgs.ghostty.shell_integration}/zsh/ghostty-integration
-        fi
       '')
       (lib.mkIf (user.profile == "work") ''
         _corellia_zsh_complete(){
