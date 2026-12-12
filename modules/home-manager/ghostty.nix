@@ -1,7 +1,7 @@
 {
   home.file."Library/Application Support/com.mitchellh.ghostty/config.ghostty".text = ''
     font-family = "JetBrainsMono Nerd Font"
-    shell-integration-features = ssh-env,ssh-terminfo
+    shell-integration-features = ssh-env,ssh-terminfo,no-cursor
 
     background-opacity = 0.8
     unfocused-split-opacity = 0.5
@@ -10,7 +10,6 @@
     foreground = gray
     macos-titlebar-style = hidden
 
-    shell-integration-features = no-cursor
     cursor-style = block_hollow
 
     font-thicken = true

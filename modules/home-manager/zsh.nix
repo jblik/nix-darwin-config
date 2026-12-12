@@ -35,7 +35,6 @@ in
     }
     // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
       nix-rebuild = "sudo darwin-rebuild switch";
-      ssh = "ghostty +ssh --";
     };
 
     siteFunctions = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
@@ -71,8 +70,8 @@ in
       '';
     };
 
-    initContent = lib.mkBefore (
-      ''
+    initContent = lib.mkMerge [
+      (lib.mkBefore ''
         # Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
         # Initialization code that may require console input (password prompts, [y/n]
         # confirmations, etc.) must go above this block; everything else may go below.
@@ -83,15 +82,20 @@ in
         # this loads in the .p10k.zsh configuration from this repo, 
         # maybe think about just configuring it when you set up a new machine
         [[ ! -f ~/.config/p10k/.p10k.zsh ]] || source ~/.config/p10k/.p10k.zsh
-      ''
-      + lib.optionalString (user.profile == "work") ''
-
+      '')
+      (lib.mkIf (!pkgs.stdenv.hostPlatform.isDarwin) ''
+        # Enable Ghostty OSC 133 prompt marks over SSH so Cmd+K preserves the multiline prompt.
+        if [[ $TERM == xterm-ghostty ]]; then
+          GHOSTTY_SHELL_FEATURES=no-cursor source ${pkgs.ghostty.shell_integration}/zsh/ghostty-integration
+        fi
+      '')
+      (lib.mkIf (user.profile == "work") ''
         _corellia_zsh_complete(){
             local completions=("$(corellia :complete "$words")")
             reply=( "''${(ps:\n:)completions}" )
         }
         compctl -K _corellia_zsh_complete corellia
-      ''
-    );
+      '')
+    ];
   };
 }
