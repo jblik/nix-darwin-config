@@ -39,6 +39,7 @@ in
         "ghostty"
         "jagex"
         "karabiner-elements"
+	"monitorcontrol"
         "sublime-text"
         "homerow"
         "wifiman"
