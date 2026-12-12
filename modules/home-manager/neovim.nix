@@ -74,6 +74,7 @@
       vim.g.mapleader = " "
       vim.g.maplocalleader = " "
       vim.opt.termguicolors = true
+      vim.opt.number = true
 
       local function transparent_background()
         for _, group in ipairs({
