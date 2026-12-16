@@ -12,8 +12,7 @@
       padding_left=18 \
       corner_radius=9 \
       y_offset=10 \
-      margin=10 \
-      blur_radius=20
+      margin=10
 
     ${sbar} --default \
       updates=when_shown \
