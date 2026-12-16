@@ -8,6 +8,7 @@
       position=left \
       display=main \
       sticky=on \
+      topmost=on \
       padding_right=18 \
       padding_left=18 \
       corner_radius=9 \
