@@ -12,6 +12,7 @@
       EDITOR = "nvim";
       OLLAMA_NO_CLOUD = "true";
       DOTNET_CLI_TELEMETRY_OPTOUT = "true";
+      POWERLEVEL9K_INSTANT_PROMPT = "quiet";
     };
   };
 
